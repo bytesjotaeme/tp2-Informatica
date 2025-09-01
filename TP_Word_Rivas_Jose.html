@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabajo Práctico N°2 - Procesador de Textos Word</title>
+    <style>
+        /* Configuración de página A4 con márgenes de Word */
+        @page {
+            size: A4;
+            margin: 2.54cm;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            color: #000; /* Color de texto uniforme */
+            counter-reset: page;
+        }
+
+        .documento-container {
+            width: 21cm;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        /* Páginas */
+        .pagina {
+            width: 21cm;
+            height: 29.7cm;
+            padding: 2.54cm;
+            box-sizing: border-box;
+            position: relative;
+            page-break-after: always;
+        }
+
+        .pagina:last-child {
+            page-break-after: auto;
+        }
+
+        /* Encabezado */
+        .encabezado {
+            position: absolute;
+            top: 1cm;
+            left: 2.54cm;
+            right: 2.54cm;
+            font-size: 11pt;
+            border-bottom: 1px solid #000;
+            padding-bottom: 4px;
+            color: #000; /* Asegurar color negro */
+        }
+
+        /* Pie de página */
+        .pie-pagina {
+            position: absolute;
+            bottom: 1cm;
+            left: 2.54cm;
+            right: 2.54cm;
+            font-size: 10pt;
+            text-align: left;
+            padding-top: 4px;
+            color: #000; /* Asegurar color negro */
+        }
+
+        .pie-pagina::before {
+            content: counter(page);
+            counter-increment: page;
+        }
+
+        /* Portada */
+        .portada {
+            text-align: center;
+            margin-top: 2cm;
+        }
+
+        .portada h1 {
+            font-size: 48pt;
+            margin-bottom: 1cm;
+        }
+
+        .portada .apellido-nombre {
+            font-size: 18pt;
+            text-align: right;
+            margin-top: 1cm;
+        }
+
+        /* Título */
+        .titulo-tema {
+            font-size: 18pt;
+            text-align: center;
+            margin-top: 0.3cm;
+            margin-bottom: 1cm;
+        }
+
+        /* Texto */
+        .parrafo-introductorio,
+        .texto-normal {
+            font-size: 11pt;
+            text-align: justify;
+            line-height: 1.3;
+            margin-bottom: 12pt;
+        }
+
+        /* Subtítulos */
+        .subtitulo-ventajas {
+            font-size: 18pt;
+            margin: 25px 0 15px 0;
+            text-decoration: underline;
+        }
+
+        .subtitulo-desafios {
+            font-size: 18pt;
+            margin: 25px 0 15px 0;
+            font-style: italic;
+        }
+
+        .subtitulo-conclusiones {
+            font-size: 18pt;
+            margin: 25px 0 15px 0;
+            color: #000066; /* Azul oscuro para "Conclusiones" */
+        }
+
+        /* Encabezado de tabla */
+        .encabezado-tabla {
+            font-size: 18pt;
+            margin: 25px 0 15px 0;
+        }
+
+        /* Listas */
+        .lista-vinetas {
+            font-size: 11pt;
+            margin: 15px 0;
+            padding-left: 20px; /* Ajuste para alinear como en Word */
+            list-style-type: '\00B7'; /* Viñeta tipo middot */
+        }
+
+        .lista-vinetas li {
+            font-size: 11pt;
+            margin-bottom: 6px;
+            line-height: 1.3;
+            list-style-position: inside; /* Asegurar que la viñeta esté alineada con el texto */
+        }
+
+        /* Tabla */
+        .tabla-herramientas {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 11pt;
+        }
+
+        .tabla-herramientas th,
+        .tabla-herramientas td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: center;
+            width: 33.33%; /* Ancho igual para las tres columnas */
+        }
+
+        .tabla-herramientas th {
+            background-color: #f0f0f0;
+        }
+
+        /* Imagen */
+        .imagen-contenedor {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .imagen-educacion {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+        }
+
+        /* Configuración impresión */
+        @media print {
+            body {
+                background-color: #fff;
+                box-shadow: none;
+            }
+
+            .documento-container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="documento-container">
+
+        <!-- PÁGINA 1 -->
+        <div class="pagina">
+            <div class="encabezado">Rivas José Miguel</div>
+
+            <div class="portada">
+                <h1>TRABAJO PRÁCTICO N°2</h1>
+                <div class="apellido-nombre">Rivas José Miguel</div>
+            </div>
+
+            <div class="titulo-tema">La importancia de la tecnología en la educación actual</div>
+
+            <div class="parrafo-introductorio">
+                En mi opinión, la importancia de la tecnología en la educación actual radica fundamentalmente en la capacidad de transformación del proceso de la adquisición de conocimientos. Los sistemas de plataformas virtuales, aplicaciones educacionales y demás recursos digitales han permitido trasladar el conocimiento de las aulas al ofrecer el mismo acceso a los estudiantes de distintas regiones, por ejemplo, Google Classroom o Zoom. Además, la tecnología permite personalizar el aprendizaje al ajustar su ritmo a la velocidad de procesamiento de cada alumno, gracias a la inteligencia artificial. Sin embargo, conlleva una serie de desafíos como acceso igualitario a los dispositivos y la conexión a Internet. En mi opinión, la educación digital no solo enriquece la materia enseñada, sino que prepara para un mundo laboral cada vez más tecnológico.
+            </div>
+
+            <div class="subtitulo-ventajas">Ventajas</div>
+            <div class="texto-normal">
+                La desventaja del transporte público chileno me hizo considerarlo no seguro. Además, la desventaja existente en versiones anteriores de algunos programas educativos ha sido la falta de acceso para la mayoría de los estudiantes. La tecnología ha cambiado esta lógica al ofrecer una base de herramientas que abordan esta restricción. Por ejemplo, Google Classroom ha permitido a los estudiantes leer materiales cuando mejor les convenga y eliminar la limitación de horario. Además, las aplicaciones interactivas como simulaciones científicas han demostrado que los conceptos se comprenden mejor y son más interesantes. Asimismo, la tecnología ha promovido proyectos digitales entre los alumnos, permitiendo una oportunidad de colaboración. En mi opinión, esto sienta las bases para una educación más inclusiva y significa la redefinición de las prioridades.
+            </div>
+
+            <div class="pie-pagina"></div>
+        </div>
+
+        <!-- PÁGINA 2 -->
+        <div class="pagina">
+            <div class="encabezado">Rivas José Miguel</div>
+
+            <div class="subtitulo-desafios">Los desafíos</div>
+            <div class="texto-normal">
+                A pesar de los avances, la incorporación de la tecnología en la educación enfrenta varios obstáculos significativos. La falta de acceso a dispositivos y a una buena conexión a internet sigue siendo un gran problema para muchos estudiantes, sobre todo en áreas rurales. Además, es fundamental capacitar a los docentes para que puedan utilizar estas herramientas de manera efectiva en sus clases. Otro reto es el riesgo de depender demasiado de la tecnología, lo que podría disminuir la interacción personal y afectar el desarrollo social. Para superar estos problemas, se necesita un esfuerzo conjunto entre las escuelas y los gobiernos.
+            </div>
+
+            <div class="subtitulo-conclusiones">Conclusiones</div>
+            <div class="texto-normal">
+                Para resumir, la tecnología en la educación de hoy nos brinda una oportunidad increíble para elevar la calidad del aprendizaje. Si se utiliza de manera adecuada, puede personalizar la enseñanza y preparar a los estudiantes para un mundo cada vez más digital. Sin embargo, es crucial que abordemos las desigualdades en el acceso y asegurarnos de que los educadores reciban formación continua. Estoy convencido de que, con una estrategia bien pensada, la tecnología puede ser el motor que impulse una educación más justa y avanzada en el futuro.
+            </div>
+
+            <div class="texto-normal">Beneficios de la tecnología en la educación:</div>
+
+            <ul class="lista-vinetas">
+                <li>Permite el aprendizaje a distancia desde cualquier lugar.</li>
+                <li>Ofrece recursos personalizados que se adaptan a cada estudiante.</li>
+                <li>Facilita la colaboración en tiempo real entre alumnos y profesores.</li>
+                <li>Prepara a los jóvenes para las exigencias de un mercado laboral tecnológico.</li>
+            </ul>
+
+            <div class="encabezado-tabla">Herramientas digitales usadas en el aula:</div>
+
+            <table class="tabla-herramientas">
+                <thead>
+                    <tr>
+                        <th>Nombre de la herramienta</th>
+                        <th>Para qué se usa</th>
+                        <th>Ventaja principal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Zoom</td>
+                        <td>Videollamadas</td>
+                        <td>Clases Online</td>
+                    </tr>
+                    <tr>
+                        <td>Google Docs</td>
+                        <td>Documentos</td>
+                        <td>Editar y crear online</td>
+                    </tr>
+                    <tr>
+                        <td>ChatGPT</td>
+                        <td>Asistente Virtual</td>
+                        <td>Análisis y respuestas</td>
+                    </tr>
+                    <tr>
+                        <td>Copilot</td>
+                        <td>Asistente Virtual</td>
+                        <td>Análisis y respuestas</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="pie-pagina"></div>
+        </div>
+
+        <!-- PÁGINA 3 -->
+        <div class="pagina">
+            <div class="encabezado">Rivas José Miguel</div>
+
+            <div class="imagen-contenedor">
+                <img src="Rivas_Jose_imagen.jpg" alt="Imagen de Rivas José" class="imagen-educacion" />
+            </div>
+
+            <div class="pie-pagina"></div>
+        </div>
+    </div>
+</body>
+</html>
